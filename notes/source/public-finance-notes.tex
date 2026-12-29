@@ -1,0 +1,360 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+\usepackage{lmodern,amsmath,amssymb,graphicx,xcolor,booktabs,tabularx,enumitem,microtype,titlesec}
+\usepackage[left=2.4cm,right=4.4cm,top=2.2cm,bottom=2.2cm,marginparwidth=2.6cm,marginparsep=0.6cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{deepred}{HTML}{9B1C1C}
+\titleformat{\section}{\large\bfseries\color{deepred}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlist{itemsep=2pt,topsep=2pt}
+\newcommand{\added}{\marginpar{\raggedright\footnotesize\color{deepred}Added}}
+% ruled writing space: \ruled{number of lines}
+\newcount\rl
+\newcommand{\ruled}[1]{\par\rl=#1\relax\loop\ifnum\rl>0 \vspace{0.58cm}\noindent{\color{black!30}\rule{\linewidth}{0.4pt}}\par\advance\rl by -1 \repeat}
+
+\begin{document}
+\begin{titlepage}
+\vspace*{3.5cm}
+{\Huge\bfseries Notes on public finance and causal inference\par}
+\vspace{0.6cm}{\Large Uswah\par}
+\vspace{0.3cm}{\large Draft, 29 December 2026\par}
+\vspace{1.4cm}\includegraphics[width=\linewidth]{figures/eitc.png}
+{\small The three stages of an earned income tax credit, simplified. See Section 5.\par}
+\end{titlepage}
+\section*{Preface}
+Hi! These are my notes from my master's courses in public finance and policy evaluation, plus the readings listed at the end. I used to be a product manager and had no economics background, so a lot of this was new to me. I wrote it down to understand it, and I'm sharing it in case you're in the same boat.
+
+\textbf{How I made this.} I started with messy handwritten pages. An AI assistant typed them up, fixed mistakes, drew the graphs and filled in steps I'd missed. Whatever it added says ``Added'' in the margin. The rest follows my pages, reworded so it's easier to read.
+
+\textbf{A small warning.} This isn't official course material, and I'm still learning, so some things may be wrong. If you spot something, please tell me.
+
+I like studying on paper, so there's a wide margin and lines to write on. Print it and scribble.
+\setcounter{tocdepth}{1}\tableofcontents
+\newpage
+
+\section{Why governments step in}
+The usual aim of public policy is to make social welfare as high as possible. Markets do a great deal of this alone, but they have three weaknesses, and each one gives government a job.
+
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Weakness & Government's job\\\midrule
+Market failure & \textbf{Allocation:} supply public goods, deal with externalities, limit market power, fix information problems\\[2pt]
+Unequal incomes & \textbf{Redistribution:} reduce poverty and inequality\\[2pt]
+Economic instability & \textbf{Stabilisation:} keep prices steady and employment high\\
+\bottomrule
+\end{tabularx}
+
+Even a perfectly competitive market gives unequal incomes. It pays people roughly what their work produces, and that depends on ability, opportunity and luck.
+
+\subsection{Externalities}
+A \emph{negative externality} is a cost that my decision puts on others and that I do not pay. A \emph{positive externality} is a benefit to others that I ignore. Someone deciding on a vaccine may forget that it also protects other people.
+
+The efficient amount is where social marginal benefit equals social marginal cost: $SMB=SMC$.
+
+\added \textbf{Public goods are narrower than they sound.} A pure public good is one that nobody can be shut out of, and that one person can use without leaving less for others. National defence fits. Most health care and schooling do not: a clinic can turn people away. The stronger case for funding them is externalities and fairness.
+
+\subsection{Four ways to act}
+\begin{itemize}
+\item \textbf{Tax} goods that are overproduced.
+\item \textbf{Subsidise} goods that are underproduced.
+\item \textbf{Provide} the good directly.
+\item \textbf{Pay private providers} to supply the amount wanted.
+\end{itemize}
+A policy's \emph{direct effect} is what would happen if nobody changed their behaviour. Its \emph{indirect effects} arise because people do.
+
+\added \textbf{Example.} A clinic visit becomes free. Direct effect: people who already came save the fee. Indirect effect: some people come who did not come before. A budget that counts only the first will be too small.
+
+\subsection{Size, deficit and debt}
+The size of government is usually measured as
+\[\text{Government size}=\frac{\text{total government expenditure}}{\text{GDP}} .\]
+Spending includes current spending, such as wages and medical supplies, capital spending, and transfers.
+
+A \emph{deficit} is one year's shortfall. \emph{Debt} is what past deficits have added up to. \emph{Centralisation} is the share of spending done by national rather than state or local government.
+
+\added \textbf{Watch out.} Transfers are not part of GDP, because they buy no goods or services. So this ratio is not ``the share of GDP that government uses''.
+
+\subsection*{So what?}
+Choose one policy you know. Which weakness does it address, and what is its indirect effect?
+\ruled{5}
+
+\newpage
+\section{Taxes and fairness}
+\subsection{Five kinds of tax}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Tax & Charged on\\\midrule
+Payroll & Earnings, usually to fund social insurance\\
+Individual income & A person's or family's income\\
+Corporate income & Profits of incorporated businesses\\
+Wealth & Assets, such as property or an estate\\
+Consumption & Spending, through sales tax or value added tax\\
+\bottomrule
+\end{tabularx}
+
+\subsection{From income to tax: the US steps}
+\begin{enumerate}
+\item \textbf{Gross income:} everything from all sources.
+\item \textbf{Adjusted gross income:} minus certain items, such as student loan interest.
+\item \textbf{Taxable income:} minus the standard or itemised deduction.
+\item \textbf{Tax due:} apply the rate schedule, then subtract tax credits.
+\end{enumerate}
+
+\subsection{Marginal and average rates}
+The \emph{marginal} rate applies to the next dollar. The \emph{average} rate is total tax divided by total income.
+
+\textbf{Example.} Income up to \$20,000 is tax free and the next band is taxed at 15\%. Someone earning \$30,000 pays $0.15\times(30{,}000-20{,}000)=\$1{,}500$. \added The marginal rate is 15\%, but the average rate is $1{,}500/30{,}000=5\%$.
+
+\subsection{Two ideas of fairness}
+\textbf{Vertical equity:} people with more resources should pay more tax.
+
+\textbf{Horizontal equity:} people who are alike should be treated alike, even if they make different choices. The hard question is what counts as alike. Should \$50,000 from work be taxed like \$50,000 from an inheritance?
+
+A system is \emph{progressive} if the average rate rises with income, and \emph{regressive} if it falls.
+
+\added \textbf{Watch out.} Paying more dollars does not make a tax progressive. If one person pays \$1,000 on \$10,000 and another pays \$5,000 on \$100,000, the richer person pays more money, but at 5\% rather than 10\%. That is regressive.
+
+\subsection{What should be taxed?}
+The Haig--Simons definition says that income is a person's power to consume during the year:
+\[\text{income}=\text{consumption}+\text{change in net worth}.\]
+Leaving something out, such as health insurance paid by an employer, opens a hole in the tax base and changes what people do.
+
+\subsection*{So what?}
+Find one hole in a tax system you know. Who benefits from it, and what does it encourage?
+\ruled{5}
+
+\newpage
+\section{Optimal taxation}
+Optimal tax theory looks for the best balance between \emph{equity}, or sharing resources more fairly, and \emph{efficiency}, or keeping the total large. Redistribution can shrink the total because it changes behaviour, for example how much people work.
+
+\subsection{Three things to measure}
+Piketty and Saez write optimal tax formulas in terms of quantities that can be estimated or stated openly:
+\begin{enumerate}
+\item \textbf{Social welfare weights:} how much society values one more dollar for each group.
+\item \textbf{Behavioural elasticities:} how much people respond when taxes change.
+\item \textbf{The shape of the income distribution.}
+\end{enumerate}
+This is called the \emph{sufficient statistics} approach.
+
+\added The first item is different from the others. Elasticities and distributions are facts to estimate. Welfare weights are value judgements, so two people can agree on all the evidence and still want different taxes.
+
+\subsection{Linear or nonlinear?}
+A \emph{linear} tax has one flat rate plus a lump sum paid to everyone. A \emph{nonlinear} tax has several brackets. The linear case is simpler and shows the same basic trade-off.
+
+\subsection{The top rate}
+The top rate depends on how thin the top of the income distribution is and on how strongly high earners respond. \added The rate that raises the most revenue is
+\[\tau^{*}=\frac{1}{1+a\,e},\]
+where $e$ is the elasticity of taxable income and $a$ describes the top tail. A larger $a$ means a thinner tail. With $a=1.5$ and $e=0.25$, $\tau^{*}=1/1.375\approx73\%$.
+
+\begin{center}\includegraphics[width=\linewidth]{figures/toprate.png}\end{center}
+{\small\added The revenue-maximising top rate falls as high earners respond more. Calculated from the formula with $a=1.5$.\par}
+
+\subsection{Feldstein's objection}
+Feldstein criticises the Mirrlees Review for pointing towards a top rate that maximises revenue. In his view, this treats high earners as a source of money for the state, not as people with a right to what they earn.
+
+\added In the language above, a revenue-maximising rate gives an extra dollar for top earners a welfare weight of zero. With a positive weight $g$ the formula becomes $\tau^{*}=(1-g)/(1-g+a\,e)$, which is lower.
+
+\subsection*{So what?}
+What weight would you give top earners, and why? What would change your mind?
+\ruled{5}
+
+\newpage
+\section{Taxing consumption}
+\subsection{Should every good have the same rate?}
+\textbf{Ramsey's answer: no.} Tax goods more heavily when demand is inelastic, because buyers change their behaviour less.
+
+\added This is an argument about efficiency only. Many inelastic goods are necessities, so the rule can fall hardest on poor households.
+
+\textbf{When the same rate is best.} \added Atkinson and Stiglitz show that if government already has an optimal income tax, and if people's preferences over goods do not depend on how much leisure they have (\emph{weak separability}), then taxing goods at different rates adds nothing. Redistribution is better done through the income tax.
+
+\textbf{Reasons to depart from it.}
+\begin{itemize}
+\item \textbf{Leisure.} We cannot tax leisure directly. We can tax goods that go with it more heavily, such as eating out, and goods that support work less heavily, such as child care.
+\item \textbf{What spending reveals.} If more able people prefer certain goods, even at the same income, then taxing those goods works like a tag for ability.
+\item \textbf{Other motives.} Status goods and unhealthy habits also bring in externalities and behavioural bias.
+\end{itemize}
+
+\textbf{Why a single rate still appeals.} Different rates invite lobbying, and they reward relabelling. Is a salad a grocery or a prepared meal?
+
+\subsection{How a value added tax works}
+Each business charges tax on its sales and claims a credit for the tax paid on its inputs. The tax therefore falls on final consumption and not again at every stage. Australia's goods and services tax (GST) works this way, and its revenue goes to the states and territories.
+
+\subsection{Four questions for the evidence}
+\begin{enumerate}
+\item \textbf{Distribution:} is the tax regressive? Compared with one year's income, usually yes, because poorer households spend a larger share. Over a lifetime it is much closer to flat, since most income is spent eventually.
+\item \textbf{Incidence:} how much of a tax change reaches prices?
+\item \textbf{Salience:} do people respond to a tax they do not see?
+\item \textbf{Enforcement:} who can avoid it?
+\end{enumerate}
+
+\subsection{Incidence with numbers}
+A meal costs \$110, including \$10 of a 10\% tax. The tax is removed. If all of the saving is passed on, the price falls to \$100:
+\[10/110=9.1\%.\]
+So with \emph{full} pass-through, removing a 10\% tax lowers the price by 9.1\%, not 10\%. \added If the price fell only to \$104, pass-through would be $6/10=60\%$.
+
+Full pass-through can take time and depends on competition. When France cut the tax on sit-down restaurants, firm owners kept more than half of the gain and consumers benefited least (Benzarti and Carloni, 2019).
+
+\subsection{Consumption or income tax?}
+Consumption is less volatile than income, so a consumption tax gives steadier revenue. \added The other side is that an income tax is the stronger \emph{automatic stabiliser}: when incomes fall, the tax bill falls too, which cushions households.
+
+A higher consumption tax can be combined with larger transfers, so that poorer households are compensated.
+
+\subsection*{So what?}
+Tobacco demand is fairly inelastic. What do Ramsey, fairness and externalities each say about taxing it?
+\ruled{5}
+
+\newpage
+\section{Taxes and work}
+\subsection{Two effects that pull apart}
+People choose between consumption, which work pays for, and leisure. The after-tax wage is the price of an hour of leisure. When a tax lowers that wage:
+\begin{itemize}
+\item \textbf{Substitution effect:} leisure is now cheaper, so people work \emph{less}.
+\item \textbf{Income effect:} people are poorer, so they take less leisure and work \emph{more}.
+\end{itemize}
+Theory alone cannot say which wins. We need evidence.
+
+\subsection{Who responds?}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Worker & Elasticity & Meaning\\\midrule
+Primary earner & About 0.1 & If the after-tax wage falls 10\%, hours fall about 1\%\\[2pt]
+Second earner & About 0.5 to 1.0 & Response is mostly in whether to work at all\\
+\bottomrule
+\end{tabularx}
+
+As women, who have often been the second earner, have become more settled in paid work, their responses have moved closer to those of primary earners.
+
+\added Two decisions are involved. The \emph{extensive margin} is whether to work. The \emph{intensive margin} is how many hours. They can respond very differently to the same policy.
+
+\subsection{The Earned Income Tax Credit}
+The US Earned Income Tax Credit (EITC) supports low-income families while trying to encourage work. It is \emph{refundable}: a family that owes no tax still receives it.
+
+\begin{center}\includegraphics[width=\linewidth]{figures/eitc.png}\end{center}
+{\small\added A simplified schedule. The 40\textcent{} and 21\textcent{} rates are from the notes; the earnings levels are invented.\par}
+
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Stage & Substitution effect & Income effect & Hours for those already working\\\midrule
+Phase-in & Work more & Work less & Unclear\\
+Plateau & None & Work less & Fall\\
+Phase-out & Work less & Work less & Fall\\
+\bottomrule
+\end{tabularx}
+
+\added For someone \emph{not} working, the credit only makes starting work more attractive, so theory predicts more people in work.
+
+\textbf{What the evidence says.} The usual reading is that the EITC clearly raised employment among single mothers, with a small fall in work among married mothers whose husband's income puts the family in the phase-out range. \added This is now debated. Kleven (2024) studies every reform and finds no clear and robust employment effect except around 1993, and argues that welfare reform and a strong economy explain most of that one.
+
+\subsection{Child care as a tax on work}
+Paid work is taxed, but caring for your own child is not. This \emph{tax wedge} makes staying at home more attractive than it would otherwise be, and child care costs widen the gap. Subsidies or deductions can narrow it. Free care, such as public kindergarten, does raise mothers' employment, but the response is fairly modest.
+
+\subsection*{So what?}
+Is the first-order effect of a policy you study on whether people work, or on how much?
+\ruled{5}
+
+\newpage
+\section{Regression discontinuity: sharp and fuzzy}
+\subsection{The idea}
+Regression discontinuity (RD) applies when treatment is assigned by whether a continuous \emph{running variable} crosses a cutoff. Units just below the cutoff serve as a natural comparison group for units just above it.
+
+Close to the threshold, the two groups should be alike in all their pre-treatment characteristics. The only difference is that one side is assigned to treatment.
+
+\added ``Should be alike'' is an assumption, called \emph{continuity}: without the treatment, average outcomes would have moved smoothly through the cutoff. We can look for signs that it fails, but we cannot prove that it holds.
+
+\subsection{Sharp or fuzzy?}
+Let $X_i$ be the running variable and $c$ the cutoff.
+\begin{align*}
+\text{Assigned to treatment:}\quad & T_i=\mathbf 1(X_i\ge c)\\
+\text{Actually treated:}\quad & D_i\in\{0,1\}
+\end{align*}
+\textbf{Sharp RD:}\added{} everyone follows the rule, so $D_i=T_i$.
+
+\textbf{Fuzzy RD:} compliance is imperfect. Eligibility is still strictly determined by the cutoff, but receipt is not, so $D_i\ne T_i$ for some people.
+
+\begin{center}\includegraphics[width=\linewidth]{figures/fuzzy-rd.png}\end{center}
+\vspace{-6pt}{\small\added A fuzzy design. At the cutoff, receipt jumps but does not go from 0 to 100\%. The outcome jumps too. Simulated data; each dot is the average for a two-point score range, and the lines are linear fits on each side.\par}
+
+\subsection{Three effects to keep apart}
+Fuzzy RD follows instrumental variables logic: assignment $T_i$ is the instrument for actual treatment $D_i$.
+
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Effect & What it measures\\\midrule
+$\tau_Y$: intention to treat (ITT) & Effect of being \emph{eligible} on the outcome. Assignment is perfectly determined by the cutoff, so this is a sharp RD.\\[3pt]
+$\tau_D$: first stage & How much eligibility changes the probability of \emph{receiving} the treatment.\\[3pt]
+$\tau_{FRD}$: fuzzy RD effect & Effect of \emph{receiving} the treatment on the outcome.\\
+\bottomrule
+\end{tabularx}
+
+\added The three are linked by one formula:
+\[
+\tau_{FRD}=\frac{\tau_Y}{\tau_D}=\frac{\text{jump in the outcome at }c}{\text{jump in receipt at }c}
+\]
+This is a \emph{local average treatment effect} (LATE). It holds for \emph{compliers at the cutoff}: people near $c$ who take the treatment because they are eligible. It says nothing directly about people far from $c$.
+
+\subsubsection*{Estimating the jump}
+A local linear regression, using only observations near the cutoff, is
+\[
+D_i=\alpha+\beta\,\mathbf 1(X_i\ge c)+\gamma\,(X_i-c)+\delta\,\mathbf 1(X_i\ge c)(X_i-c)+\varepsilon_i ,
+\]
+where $\beta$ is the jump at the cutoff. The $\gamma$ and $\delta$ terms let the slope differ on each side. \added With $D_i$ on the left, $\beta$ is $\tau_D$. Put $Y_i$ there instead, and it is $\tau_Y$.
+
+\subsection{A worked example}
+\added Households with an eligibility score of 50 or more can receive a cash transfer. All numbers are invented.
+\begin{itemize}
+\item Receipt jumps from 10\% to 50\% at the cutoff, so $\tau_D=0.40$.
+\item Monthly food spending jumps by Rp\,20,000, so $\tau_Y=20{,}000$.
+\item The effect of receiving the transfer is $\tau_{FRD}=20{,}000/0.40=\text{Rp }50{,}000$.
+\end{itemize}
+The eligibility effect is smaller because it averages over people whose receipt did not change.
+
+\subsection{What must be true}
+\added
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Condition & What to check\\\midrule
+Continuity & Do pre-treatment characteristics jump at $c$? They should not.\\[2pt]
+No manipulation & Do people bunch on one side of $c$? Reported ages often pile up at 60 and 70 for reasons unrelated to any programme.\\[2pt]
+A real first stage & Does receipt jump at $c$? Plot this first.\\[2pt]
+Exclusion & Does crossing $c$ change the outcome only through this treatment? Watch for other programmes that use the same cutoff.\\[2pt]
+Monotonicity & Does eligibility push nobody \emph{out} of treatment?\\
+\bottomrule
+\end{tabularx}
+
+\textbf{The usual mistake.}\added{} Treating eligibility as if it were receipt. If $\tau_D$ is close to zero, the formula divides by almost nothing, and the result can be huge and meaningless. With no first stage, stop.
+
+\subsection{Try it}\added{}
+\textbf{1.} Eligibility raises receipt from 20\% to 45\%, and clinic visits rise by 0.5 a year. What are the ITT, the first stage and the fuzzy RD effect?
+\ruled{4}
+
+\textbf{2.} Who are the compliers in question 1, and who is left out?
+\ruled{4}
+
+\textbf{3.} In your own words, why is the ITT itself a sharp RD?
+\ruled{4}
+
+
+\subsection*{Answers}
+\textbf{1.} The ITT is 0.5 visits. The first stage is $0.45-0.20=0.25$. The fuzzy RD effect is $0.5/0.25=2$ visits a year.
+
+\textbf{2.} Compliers are people near the cutoff who receive the treatment because they are eligible, about 25\% of people there. The 20\% who receive it either way (always-takers) and the 55\% who never do (never-takers) are left out.
+
+\textbf{3.} Because eligibility follows the rule exactly: everyone at or above $c$ is eligible and nobody below is. Only receipt is fuzzy.
+
+
+\newpage
+\section*{Sources and further reading}
+\begin{itemize}
+\item Abelson, P. \emph{Public Economics: Principles and Practice}. (Section 1)
+\item Atkinson, A. B. and Stiglitz, J. E. (1976). The design of tax structure: direct versus indirect taxation. \emph{Journal of Public Economics}, 6, 55--75. (Section 4)
+\item Benzarti, Y. and Carloni, D. (2019). Who really benefits from consumption tax cuts? Evidence from a large VAT reform in France. \emph{American Economic Journal: Economic Policy}, 11(1), 38--63. (Section 4)
+\item Cattaneo, M. D., Idrobo, N. and Titiunik, R. (2020). \emph{A Practical Introduction to Regression Discontinuity Designs: Foundations}. Cambridge University Press. (Section 6)
+\item Cunningham, S. (2021). \emph{Causal Inference: The Mixtape}. Yale University Press. (Section 6)
+\item Feldstein, M. (2012). The Mirrlees Review. \emph{Journal of Economic Literature}, 50(3), 781--790. (Section 3)
+\item Gruber, J. \emph{Public Finance and Public Policy}. Worth Publishers. (Sections 1, 2 and 5)
+\item Kleven, H. (2024). The EITC and the extensive margin: a reappraisal. \emph{Journal of Public Economics}, 236. (Section 5)
+\item Piketty, T. and Saez, E. (2012). Optimal labor income taxation. NBER Working Paper 18521. (Section 3)
+\end{itemize}
+\end{document}
