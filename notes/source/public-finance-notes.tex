@@ -14,6 +14,8 @@
 % ruled writing space: \ruled{number of lines}
 \newcount\rl
 \newcommand{\ruled}[1]{\par\rl=#1\relax\loop\ifnum\rl>0 \vspace{0.58cm}\noindent{\color{black!30}\rule{\linewidth}{0.4pt}}\par\advance\rl by -1 \repeat}
+% up to five ruled lines, only while they fit on the page
+\newcommand{\fillruled}{\par\rl=5\relax\loop\ifnum\rl>0 \ifdim\dimexpr\pagetotal+0.9cm\relax<\pagegoal \vspace{0.58cm}\noindent{\color{black!30}\rule{\linewidth}{0.4pt}}\par\fi\advance\rl by -1 \repeat}
 
 \begin{document}
 \begin{titlepage}
@@ -22,10 +24,10 @@
 \vspace{0.6cm}{\Large Uswah\par}
 \vspace{0.3cm}{\large Draft, 29 December 2026\par}
 \vspace{1.4cm}\includegraphics[width=\linewidth]{figures/eitc.png}
-{\small The three stages of an earned income tax credit, simplified. See Section 5.\par}
+{\small The three stages of an earned income tax credit, simplified. See Section 7.\par}
 \end{titlepage}
 \section*{Preface}
-Hi! These are my notes from my master's courses in public finance and policy evaluation, plus the readings listed at the end. I used to be a product manager and had no economics background, so a lot of this was new to me. I wrote it down to understand it, and I'm sharing it in case you're in the same boat.
+Hi! These are my notes from my master's courses in economics, public finance and policy evaluation, plus the readings listed at the end. I used to be a product manager and had no economics background, so a lot of this was new to me. I wrote it down to understand it, and I'm sharing it in case you're in the same boat.
 
 \textbf{How I made this.} I started with messy handwritten pages. An AI assistant typed them up, fixed mistakes, drew the graphs and filled in steps I'd missed. Whatever it added says ``Added'' in the margin. The rest follows my pages, reworded so it's easier to read.
 
@@ -35,6 +37,110 @@ I like studying on paper, so there's a wide margin and lines to write on. Print 
 \setcounter{tocdepth}{1}\tableofcontents
 \newpage
 
+\section{Scarcity and choice}
+Resources are limited: land, water and oil, but also time, skill and attention. What we want is not. That is \emph{scarcity}, and it forces us to choose.
+
+When something becomes scarcer, its price rises. People then use it more carefully or look for a substitute.
+
+\textbf{Absolute or relative?} \emph{Absolute} scarcity is a physical limit. \emph{Relative} scarcity depends on how much we want something compared with how much there is. Diamonds are the usual example: not so rare in the ground, but highly valued.
+
+\subsection{Opportunity cost}
+The \emph{opportunity cost} of a choice is the value of the best thing you give up for it. \emph{Marginal cost} is the cost of one more unit.
+
+\subsection{The production possibilities frontier}
+The frontier (PPF) shows the most of two goods that can be made with the resources we have: land, labour, capital and entrepreneurship.
+
+\begin{center}\includegraphics[width=\linewidth]{figures/ppf.png}\end{center}
+{\small Points on the curve are efficient, points inside waste something, and points outside are out of reach. The curve moves out when resources or technology improve, and in when they shrink.\par}
+
+Moving along the curve, the cost of one more unit of $X$ is the amount of $Y$ given up:
+\[\text{opportunity cost of one } X=\frac{\text{fall in }Y}{\text{rise in }X}.\]
+\begin{itemize}
+\item \textbf{Straight line:} constant opportunity cost.
+\item \textbf{Bowed out:} increasing opportunity cost. This is the usual case, because resources are not equally good at everything.
+\item \textbf{Bowed in:} decreasing opportunity cost.
+\end{itemize}
+The PPF shows what \emph{can} be made. It does not say what \emph{should} be made. That depends on what people want.
+
+\subsection{Comparative advantage}
+\added A small example with invented numbers. In one day:
+
+\begin{center}\begin{tabular}{@{}lccl@{}}\toprule
+ & Cakes, or & Scarves & Cost of 1 cake\\\midrule
+Ani & 12 & 4 & $\tfrac13$ scarf\\
+Dewi & 4 & 12 & 3 scarves\\\bottomrule\end{tabular}\end{center}
+
+The person with the lower opportunity cost has the \emph{comparative advantage}: Ani in cakes, Dewi in scarves. By specialising and trading, both can get more than they could alone.
+
+\added If each splits her day in half, Ani has 6 cakes and 2 scarves, and Dewi has 2 cakes and 6 scarves. If each specialises and they swap 6 cakes for 6 scarves, both end with 6 and 6.
+
+\added \textbf{Watch out.} Someone can be better at everything and still gain from trade. What matters is what each person gives up, not who is faster.
+
+\subsection*{So what?}
+Think of two tasks you share with someone. Who has the lower opportunity cost for each, and do you split them that way?
+\fillruled
+
+
+\newpage
+\section{How markets work}
+\subsection{How much should a firm make?}
+Decide at the margin. What has already been spent does not matter; what the next unit adds does.
+\begin{itemize}
+\item If marginal revenue is above marginal cost, make more.
+\item If it is below, make less.
+\item Stop where $MR=MC$.
+\end{itemize}
+In \textbf{perfect competition} there are many buyers and sellers, so one firm cannot move the price. Each extra unit sells for the market price, so $MR=P$, and the firm produces where $P=MC$. Its short-run supply curve is therefore its marginal cost curve. \added This holds only while the price covers average variable cost. Below that, it is better to stop producing.
+
+Market demand slopes down because people buy less as the price rises. Market supply slopes up because making more costs more at the margin.
+
+\added \textbf{Watch out.} When you add up demand from different groups, check that nobody's quantity goes below zero. Above some price a group simply leaves the market, and the total curve bends there.
+
+\subsection{Equilibrium and surplus}
+\added Invented numbers, used for the rest of this section: demand $Q=120-2P$ and supply $Q=4P$. Setting them equal gives $P=20$ and $Q=80$.
+
+Every trade that is worth more to the buyer than it costs the seller takes place. The gains go to buyers (consumer surplus) and sellers (producer surplus). When a policy stops some of these trades, the lost gains are called \emph{deadweight loss}.
+
+\subsection{A price ceiling}
+A ceiling below the equilibrium price does two things: the quantity traded falls, because sellers offer less, and a shortage appears.
+
+\added With a ceiling of 15, sellers offer 60 and buyers want 90, so the shortage is 30. The deadweight loss is $\tfrac12\times(30-15)\times20=150$, because at 60 units buyers would pay 30 while the cost is 15.
+
+\added \textbf{Watch out.} Consumers as a group can gain or lose. Those who get the good pay less, and those who miss out lose. Here consumer surplus rises from 1,600 to 1,800, even though society as a whole is worse off.
+
+\subsection{A price support}
+Government keeps the price high by buying whatever is left over. \added At a price of 25, farmers grow 100, consumers buy 70, and government buys 30 for $30\times25=750$.
+
+Farmers gain. Consumers pay more, and taxpayers pay for the surplus. Paying farmers directly could raise their income without encouraging extra production.
+
+\added \textbf{Watch out.} The usual triangle counts only the lost trades. If the extra 30 units are thrown away, the cost of growing them is wasted too, and that can be much bigger. Here the triangle is 37.5, but the whole loss is 675.
+
+\subsection{A tax}
+\begin{center}\includegraphics[width=\linewidth]{figures/taxdwl.png}\end{center}
+{\small\added A tax of 6 per unit cuts trade from 80 to 72. Buyers pay 24, sellers keep 18. Revenue is 432 and deadweight loss is 24. The market is invented.\par}
+
+A tariff works in a similar way: imports cost more, and firms that use them have higher marginal cost.
+
+\subsection{A few sellers}
+An \emph{oligopoly} has only a few sellers. If they agree to sell less and raise the price, that is \emph{collusion}. A formal agreement makes a \emph{cartel}, which acts like a monopoly. Private price-fixing is illegal in most countries. OPEC, a group of oil-exporting states, is the best-known cartel.
+
+A \emph{Nash equilibrium} is a set of choices where nobody can do better by changing only their own choice.
+
+\added This is why cartels tend to break down. Profits, with firm A first:
+
+\begin{center}\begin{tabular}{@{}lcc@{}}\toprule
+ & B keeps the deal & B cheats\\\midrule
+A keeps the deal & 10, 10 & 4, 12\\
+A cheats & 12, 4 & 6, 6\\\bottomrule\end{tabular}\end{center}
+
+Whatever B does, A earns more by cheating, and the same is true for B. The only Nash equilibrium is 6 and 6, although both would prefer 10 and 10.
+
+\subsection*{So what?}
+Pick a price that a government controls. Who gets the good, who misses out, and who pays?
+\fillruled
+
+
+\newpage
 \section{Why governments step in}
 The usual aim of public policy is to make social welfare as high as possible. Markets do a great deal of this alone, but they have three weaknesses, and each one gives government a job.
 
@@ -56,6 +162,13 @@ The efficient amount is where social marginal benefit equals social marginal cos
 
 \added \textbf{Public goods are narrower than they sound.} A pure public good is one that nobody can be shut out of, and that one person can use without leaving less for others. National defence fits. Most health care and schooling do not: a clinic can turn people away. The stronger case for funding them is externalities and fairness.
 
+If market prices already reflect the full social cost, government does better to stay out. Raising tax and running programmes have costs of their own.
+
+\subsection{Cash or goods?}
+Suppose government gives everyone a pizza. Not everybody likes pizza, so some people would rather have the money. Cash lets people choose, which makes it more efficient. If the thing is free, people may also take more than it is worth to them.
+
+\added The case for giving goods is different: they can reach the people who need them most, or make sure that the help goes to children. Cash is broad and flexible. Goods can be targeted.
+
 \subsection{Four ways to act}
 \begin{itemize}
 \item \textbf{Tax} goods that are overproduced.
@@ -66,6 +179,23 @@ The efficient amount is where social marginal benefit equals social marginal cos
 A policy's \emph{direct effect} is what would happen if nobody changed their behaviour. Its \emph{indirect effects} arise because people do.
 
 \added \textbf{Example.} A clinic visit becomes free. Direct effect: people who already came save the fee. Indirect effect: some people come who did not come before. A budget that counts only the first will be too small.
+
+\subsection{Correcting with a tax has limits}
+A tax on alcohol or tobacco aims to cut use, so less trade is the point and not only a cost. But it can go too far. A very high tax can push buyers to illegal sellers, and firms lobby hard against it.
+
+\added For efficiency, the tax should match the harm to \emph{others}. Economists disagree about how large that is for smoking. The case for a higher tax often rests on harm to smokers themselves, who may find it hard to quit or may start very young.
+
+\subsection{Whose preferences count?}
+To choose a policy, society has to turn many people's preferences into one decision. \emph{Arrow's impossibility theorem} says that this is harder than it looks. \added With three or more options, no way of combining people's rankings can meet a short list of reasonable conditions every time, except by letting one person decide.
+
+\subsection{Why government grows as countries get richer}
+\emph{Wagner's law} is the observation that government's share of the economy tends to rise with income. Possible reasons:
+\begin{itemize}
+\item People want more and better public services.
+\item Better institutions make people more willing to pay tax.
+\item Richer societies may care more about inequality and insure people who do badly.
+\item Income tax is hard to collect in poor countries, where much work is informal.
+\end{itemize}
 
 \subsection{Size, deficit and debt}
 The size of government is usually measured as
@@ -78,7 +208,7 @@ A \emph{deficit} is one year's shortfall. \emph{Debt} is what past deficits have
 
 \subsection*{So what?}
 Choose one policy you know. Which weakness does it address, and what is its indirect effect?
-\ruled{5}
+\fillruled
 
 \newpage
 \section{Taxes and fairness}
@@ -90,9 +220,11 @@ Payroll & Earnings, usually to fund social insurance\\
 Individual income & A person's or family's income\\
 Corporate income & Profits of incorporated businesses\\
 Wealth & Assets, such as property or an estate\\
-Consumption & Spending, through sales tax or value added tax\\
+Consumption & Spending, through sales tax, value added tax, or an \emph{excise} on particular goods such as cigarettes and petrol\\
 \bottomrule
 \end{tabularx}
+
+The first four are \emph{direct} taxes, charged on people or firms. Consumption taxes are \emph{indirect}: they reach people through what they buy.
 
 \subsection{From income to tax: the US steps}
 \begin{enumerate}
@@ -123,11 +255,27 @@ Leaving something out, such as health insurance paid by an employer, opens a hol
 
 \subsection*{So what?}
 Find one hole in a tax system you know. Who benefits from it, and what does it encourage?
-\ruled{5}
+\fillruled
 
 \newpage
 \section{Optimal taxation}
 Optimal tax theory looks for the best balance between \emph{equity}, or sharing resources more fairly, and \emph{efficiency}, or keeping the total large. Redistribution can shrink the total because it changes behaviour, for example how much people work.
+
+\subsection{The basic problem}
+Imagine that everyone has the same utility function but a different level of skill. An extra dollar matters less the more you have, so moving money from rich to poor raises total wellbeing.
+
+If government could \emph{see} skill, it could tax skill directly. A surgeon would owe the same whether she worked or not, so the tax would not discourage work. But government sees only income. Taxing income means that working more is taxed more, and that is where the trade-off begins. This is Mirrlees's problem.
+
+\subsection{What moves the tax rate}
+\begin{itemize}
+\item \textbf{Stronger responses} to tax mean a lower best rate.
+\item \textbf{More concern for the poor} means a larger grant for people with no income (a \emph{demogrant}). Taking it away as income rises creates high marginal rates for people on low incomes.
+\end{itemize}
+This is one reason why effective marginal rates can be \textbf{U-shaped}: high at low incomes, where benefits are withdrawn, lower in the middle, and high again at the top.
+
+\textbf{Tags.} Government can also use information other than income, such as disability or having young children, to help people without discouraging work as much.
+
+\textbf{Working backwards.} The \emph{inverse optimum} approach starts from the tax system we have and asks which welfare weights would make it the best one. It shows what a country's taxes imply about whom it values.
 
 \subsection{Three things to measure}
 Piketty and Saez write optimal tax formulas in terms of quantities that can be estimated or stated openly:
@@ -151,6 +299,8 @@ where $e$ is the elasticity of taxable income and $a$ describes the top tail. A 
 \begin{center}\includegraphics[width=\linewidth]{figures/toprate.png}\end{center}
 {\small\added The revenue-maximising top rate falls as high earners respond more. Calculated from the formula with $a=1.5$.\par}
 
+\textbf{A famous puzzle.} In the basic model, the very highest earner should face a marginal rate of zero. A tax on her next dollar raises nothing if she does not earn it, and there is nobody above her to pay. \added It applies to one person at the very top, so it says little about real top brackets.
+
 \subsection{Feldstein's objection}
 Feldstein criticises the Mirrlees Review for pointing towards a top rate that maximises revenue. In his view, this treats high earners as a source of money for the state, not as people with a right to what they earn.
 
@@ -158,7 +308,7 @@ Feldstein criticises the Mirrlees Review for pointing towards a top rate that ma
 
 \subsection*{So what?}
 What weight would you give top earners, and why? What would change your mind?
-\ruled{5}
+\fillruled
 
 \newpage
 \section{Taxing consumption}
@@ -203,7 +353,7 @@ A higher consumption tax can be combined with larger transfers, so that poorer h
 
 \subsection*{So what?}
 Tobacco demand is fairly inelastic. What do Ramsey, fairness and externalities each say about taxing it?
-\ruled{5}
+\fillruled
 
 \newpage
 \section{Taxes and work}
@@ -252,7 +402,111 @@ Paid work is taxed, but caring for your own child is not. This \emph{tax wedge} 
 
 \subsection*{So what?}
 Is the first-order effect of a policy you study on whether people work, or on how much?
+\fillruled
+
+\newpage
+\section{Taxing companies}
+Economists agree less about this tax than about most others. All rates below are for illustration.
+
+\subsection{Who really pays?}
+The company sends the money, but only people can bear a tax. \emph{Legal incidence} is who must pay. \emph{Economic incidence} is who ends up worse off: shareholders, customers or \added workers.
+
+The side that cannot easily adjust pays more. In the short run that is mostly shareholders, because their money is already invested. Over time investment can move, and more of the tax can shift to others.
+
+\subsection{When a tax stops a good project}
+A firm can invest \$10 million. Its investors need a return of at least 10\%, which is the \emph{normal return}. Anything above that is extra profit. The tax rate is 30\%.
+
+\begin{center}\begin{tabular}{@{}lcc@{}}\toprule
+Return before tax & 15\% & 12\%\\\midrule
+Paid for with shares, ordinary tax & 10.5\% & \textbf{8.4\%}\\
+Paid for with debt & 13.5\% & 11.4\%\\
+Allowance for equity (ACE) & 13.5\% & 11.4\%\\\bottomrule\end{tabular}\end{center}
+
+\textbf{Ordinary tax} falls on the whole return. The 12\% project is worth doing, but after tax it gives only 8.4\%, so it does not happen. \added Cutting the rate to 25\% lifts that to 9\%, still not enough.
+
+\textbf{Debt} is treated better, because interest is deducted before tax. With interest of 10\%, only the extra 2\% is taxed: $12-0.3\times2=11.4\%$. This is \emph{debt bias}. It pushes firms to borrow more, which makes them fragile in a recession.
+
+An \textbf{allowance for corporate equity (ACE)} gives shares a similar deduction, equal to the normal return. Only extra profit is taxed, so the project goes ahead and the bias goes away.
+
+\subsection{Cash-flow tax}
+A cash-flow tax lets the firm deduct the whole investment in the first year and then taxes all the later returns.
+
+\added Government becomes a silent partner. It pays 30\% of the cost and takes 30\% of the return. The firm puts in \$7 million, and 70\% of a \$1.5 million return is \$1.05 million, which is still 15\%.
+
+\subsection{Company tax and personal tax together}
+Under \emph{imputation}, or franking credits, shareholders get credit for tax the company has already paid.
+
+\added \textbf{Example.} A company earns \$100 and pays \$30. The shareholder gets \$70 and a \$30 credit. If her own rate is 47\%, she owes \$17 more, so the total is \$47. If the company rate falls to 25\%, she owes \$22 more, and the total is still \$47.
+
+So for local shareholders, a lower company rate changes little once profits are paid out. It matters more for \textbf{foreign investors}, who do not usually get the credit.
+
+\subsection{Is it a good idea to cut the rate?}
+\begin{itemize}
+\item \textbf{For:} it can attract investment, especially from abroad.
+\item \textbf{Against:} it also gives a windfall to investments made long ago, which would have happened anyway.
+\end{itemize}
+Targeting only new investment avoids the windfall, but the rules get complicated. Another idea is to announce a slow cut, a little each year. Firms then invest now, while deductions are worth more. That works only if they \emph{believe} the cuts will come.
+
+\subsection{Old view, new view}
+Does taxing dividends reduce investment? It depends on where the money comes from.
+\begin{itemize}
+\item \textbf{Old view:} firms raise new money from shareholders, so the tax discourages investment. This fits young and small firms.
+\item \textbf{New view:} firms use profits they have kept. The tax is due whenever the money comes out, so it does not change the choice much. This fits large, established firms.
+\end{itemize}
+
+\subsection{Moving profits abroad}
+A group with companies in a high-tax and a low-tax country has a reason to show its profit in the second:
+\begin{itemize}
+\item \textbf{Transfer pricing:} set a high price on what the high-tax company buys from its partner.
+\item \textbf{Internal loans:} lend from the low-tax country and charge high interest.
+\item \textbf{Intellectual property:} keep the brand in the low-tax country and charge royalties for using it.
+\end{itemize}
+An ACE does not remove this problem.
+
+\subsection{A lower rate for small firms?}
+Small firms can bring competition. But if the lower rate ends at a certain size, some firms will choose not to grow past it.
+
+\subsection{So why have it?}
+It collects tax before profits leave the company, which stops people from using a company to avoid personal tax. It also taxes extra profits that go to foreign owners.
+
+\subsection*{So what?}
+Which matters more where you live: attracting foreign investment, or taxing extra profits? What evidence would you want?
 \ruled{5}
+
+
+\newpage
+\section{Is a policy worth the money?}
+The \emph{marginal value of public funds} (MVPF) compares policies on one scale:
+\[\text{MVPF}=\frac{\text{what recipients would be willing to pay for it}}{\text{net cost to government}} .\]
+An MVPF of 1.5 means that each \$1 of net spending gives recipients benefits worth \$1.50.
+
+\subsection{Two kinds of cost}
+\begin{itemize}
+\item \textbf{Mechanical cost:} the direct spending if nobody changes what they do.
+\item \textbf{Fiscal externality:} the effect on the budget because people \emph{do} change. It can raise the cost, for example if people work less and pay less tax. It can lower it, for example if healthier children earn more later.
+\end{itemize}
+Net cost is the two added together.
+
+\subsection{Who counts in the benefit?}
+Take a small increase in a cash benefit.
+\begin{itemize}
+\item \textbf{People already receiving it} (\emph{inframarginal}) value each extra \$1 at \$1.
+\item \textbf{People who change what they do to get it} (\emph{marginal}) were close to indifferent, so for a small change their gain is about \$0. This is the \emph{envelope theorem}. But they still affect the cost.
+\end{itemize}
+So for a small cash transfer, willingness to pay equals the mechanical cost, and
+\[\text{MVPF}=\frac{1}{1+FE},\]
+where $FE$ is the fiscal externality for each \$1 of mechanical cost.
+
+\added \textbf{Example.} If people work less and the budget loses another 25 cents, the MVPF is $1/1.25=0.8$. If the policy brings back 20 cents, it is $1/0.8=1.25$. If it brings back the full dollar, the policy pays for itself.
+
+This relies on the change being small, on people choosing what is best for them, and on nobody else being affected.
+
+\added \textbf{Watch out.} A higher MVPF does not settle the question. A policy worth 0.9 to very poor families may still be better than one worth 1.1 to rich families. That depends on welfare weights, as in Section 5.
+
+\subsection*{So what?}
+For a cash transfer you know, what might the fiscal externality be? Is it likely to raise or lower the cost?
+\fillruled
+
 
 \newpage
 \section{Regression discontinuity: sharp and fuzzy}
@@ -325,6 +579,22 @@ Monotonicity & Does eligibility push nobody \emph{out} of treatment?\\
 
 \textbf{The usual mistake.}\added{} Treating eligibility as if it were receipt. If $\tau_D$ is close to zero, the formula divides by almost nothing, and the result can be huge and meaningless. With no first stage, stop.
 
+\subsection{When the first stage is weak}
+The jump in receipt is the share of \emph{compliers}. Always-takers and never-takers do not change at the cutoff, so they add nothing to it. If the jump is tiny, there are almost no compliers to learn from.
+
+An instrument is \textbf{weak} when it barely moves the treatment. To check, take the jump and its standard error:
+\[t=\frac{\text{jump}}{\text{standard error}},\qquad F=t^{2}.\]
+\added An old rule of thumb is $F>10$. Lee and co-authors (2022) show that the usual 5\% test needs an $F$ of about 105, or a corrected critical value.
+
+\textbf{Why it matters.} The fuzzy estimate divides one jump by another. Dividing noise by a number near zero can give any answer, and the usual standard errors stop being reliable. \added Suppose the outcome jump is just noise of 0.01. With a first stage of 0.40 the estimate is 0.025. With 0.002 it is 5.
+
+A bigger sample does not rescue a rule that changes nothing. But the effect of \emph{eligibility} is still valid, and a precise one tells you how small the effect of the rule must be.
+
+\subsection{Two choices to explain}
+\textbf{Bandwidth.} A wider window uses more data, so the estimate is less noisy. \added But it also uses people further from the cutoff, which can add bias. Show that the result holds across several bandwidths, and choose the main one before looking at the results.
+
+\textbf{Control variables.} Use only things fixed before the treatment. They should not jump at the cutoff.
+
 \subsection{Try it}\added{}
 \textbf{1.} Eligibility raises receipt from 20\% to 45\%, and clinic visits rise by 0.5 a year. What are the ITT, the first stage and the fuzzy RD effect?
 \ruled{4}
@@ -347,14 +617,16 @@ Monotonicity & Does eligibility push nobody \emph{out} of treatment?\\
 \newpage
 \section*{Sources and further reading}
 \begin{itemize}
-\item Abelson, P. \emph{Public Economics: Principles and Practice}. (Section 1)
-\item Atkinson, A. B. and Stiglitz, J. E. (1976). The design of tax structure: direct versus indirect taxation. \emph{Journal of Public Economics}, 6, 55--75. (Section 4)
-\item Benzarti, Y. and Carloni, D. (2019). Who really benefits from consumption tax cuts? Evidence from a large VAT reform in France. \emph{American Economic Journal: Economic Policy}, 11(1), 38--63. (Section 4)
-\item Cattaneo, M. D., Idrobo, N. and Titiunik, R. (2020). \emph{A Practical Introduction to Regression Discontinuity Designs: Foundations}. Cambridge University Press. (Section 6)
-\item Cunningham, S. (2021). \emph{Causal Inference: The Mixtape}. Yale University Press. (Section 6)
-\item Feldstein, M. (2012). The Mirrlees Review. \emph{Journal of Economic Literature}, 50(3), 781--790. (Section 3)
-\item Gruber, J. \emph{Public Finance and Public Policy}. Worth Publishers. (Sections 1, 2 and 5)
-\item Kleven, H. (2024). The EITC and the extensive margin: a reappraisal. \emph{Journal of Public Economics}, 236. (Section 5)
-\item Piketty, T. and Saez, E. (2012). Optimal labor income taxation. NBER Working Paper 18521. (Section 3)
+\item Abelson, P. \emph{Public Economics: Principles and Practice}. (Section 3)
+\item Atkinson, A. B. and Stiglitz, J. E. (1976). The design of tax structure: direct versus indirect taxation. \emph{Journal of Public Economics}, 6, 55--75. (Section 6)
+\item Benzarti, Y. and Carloni, D. (2019). Who really benefits from consumption tax cuts? Evidence from a large VAT reform in France. \emph{American Economic Journal: Economic Policy}, 11(1), 38--63. (Section 6)
+\item Cattaneo, M. D., Idrobo, N. and Titiunik, R. (2020). \emph{A Practical Introduction to Regression Discontinuity Designs: Foundations}. Cambridge University Press. (Section 10)
+\item Cunningham, S. (2021). \emph{Causal Inference: The Mixtape}. Yale University Press. (Section 10)
+\item Feldstein, M. (2012). The Mirrlees Review. \emph{Journal of Economic Literature}, 50(3), 781--790. (Section 5)
+\item Gruber, J. \emph{Public Finance and Public Policy}. Worth Publishers. (Sections 3, 4 and 7)
+\item Hendren, N. and Sprung-Keyser, B. (2020). A unified welfare analysis of government policies. \emph{Quarterly Journal of Economics}, 135(3), 1209--1318. (Section 9)
+\item Kleven, H. (2024). The EITC and the extensive margin: a reappraisal. \emph{Journal of Public Economics}, 236. (Section 7)
+\item Lee, D. S., McCrary, J., Moreira, M. J. and Porter, J. (2022). Valid t-ratio inference for IV. \emph{American Economic Review}, 112(10), 3260--3290. (Section 10)
+\item Piketty, T. and Saez, E. (2012). Optimal labor income taxation. NBER Working Paper 18521. (Section 5)
 \end{itemize}
 \end{document}
